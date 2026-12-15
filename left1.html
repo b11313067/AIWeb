@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>極致炫彩垂直選單</title>
+    <style>
+        /* 基礎全域樣式設定 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: #0d1117; /* 深色背景更能襯托發光特效 */
+            overflow: hidden;
+        }
+
+        /* 選單容器 */
+        .menu-container {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 16px;
+            backdrop-filter: blur(10px); /* 磨砂玻璃效果 */
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 25px 45px rgba(0, 0, 0, 0.2);
+        }
+
+        /* 單一選單項目 */
+        .menu-item {
+            position: relative;
+            list-style: none;
+            width: 250px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            padding: 0 25px;
+            color: #777;
+            font-size: 1.2rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            text-decoration: none;
+            cursor: pointer;
+            transition: 0.5s;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.02);
+            overflow: hidden;
+        }
+
+        /* 項目邊框與滑過發光特效 */
+        .menu-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: var(--clr);
+            transition: 0.5s;
+        }
+
+        .menu-item:hover {
+            color: #fff;
+            background: var(--clr);
+            box-shadow: 0 0 20px var(--clr);
+            transform: translateX(10px); /* 滑過時向右微移 */
+        }
+
+        /* 漣漪動畫效果效果 */
+        .menu-item::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255, 255, 255, 0.4);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.6s ease-out, height 0.6s ease-out;
+        }
+
+        .menu-item:active::after {
+            width: 300px;
+            height: 300px;
+            opacity: 0;
+        }
+    </style>
+</head>
+<body>
+  <!-- 垂直功能選單容器 -->
+  <div class="menu-container">
+    <!-- --clr 為 CSS 自訂變數，用來指定各別選項的代表霓虹色 -->
+    <div class="menu-item" style="--clr: #0000ff;" data-url="http://120.124.130.6/c">吳匡時的後花園</div>
+    <div class="menu-item" style="--clr: #ff22bb;" data-url="https://rayrayfamily.lovable.app/">首頁 / Home</div>
+    <div class="menu-item" style="--clr: #00ccff;" data-url="https://openai.com">科技 / Tech</div>
+    <div class="menu-item" style="--clr: #22ff88;" data-url="https://github.com">專案 / Project</div>
+    <div class="menu-item" style="--clr: #ff9900;" data-url="https://wikipedia.org">知識 / Wiki</div>
+    <div class="menu-item" style="--clr: #dd33ff;" data-url="https://reurl.cc/5XYk66">匡時私人AI</div>
+    <div class="menu-item" style="--clr: #dd33ff;" data-url="https://reurl.cc/zO9djy">成績查詢  </div>
+   </div>
+  <div>
+    <P>我的選單 
+  </div>
+    <script>
+        // 獲取所有選單項目
+        const menuItems = document.querySelectorAll('.menu-item');
+
+        // 為每個項目綁定點擊事件
+        menuItems.forEach(item => {
+            item.addEventListener('click', function() {
+                // 獲取綁定在 data-url 屬性中的網址
+                const targetUrl = this.getAttribute('data-url');
+                
+                // 延遲 300 毫秒跳轉，讓點擊產生的擴散動畫（Ripple）能完整呈現
+                setTimeout(() => {
+                    if (targetUrl) {
+                       // window.location.href = targetUrl; // 在當前分頁跳轉
+                       // window.open(targetUrl, '_blank'); // 如果想開新分頁，請用這行取代上一行
+                        // 前五個選項開啟在右側 rf iframe；最後兩個選項另開新分頁
+                        const index = Array.from(menuItems).indexOf(this);
+                        if (index < 5) {
+                            window.open(targetUrl, 'rf');
+                        } else {
+                            window.open(targetUrl, '_blank');
+                        }
+                    }
+                }, 300);
+            });
+        });
+    </script>
+
+
+
+
+</body>
+</html>
